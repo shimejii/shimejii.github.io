@@ -29,6 +29,12 @@
       "name": "ITIL Foundation v4",
       "year": 2025,
       "month": 12
+    },
+    {
+      "vendor": "LPI",
+      "name": "LPIC Level 1",
+      "year": 2026,
+      "month": 12
     }
   ]
 }

@@ -152,6 +152,7 @@ section {
 }
 
 .card {
+    position: relative;            /* .date-label を右下に配置する基準 */
     width: 120px;
     height: 160px;
     background: var(--card);
@@ -165,6 +166,9 @@ section {
 .card:hover {
     transform: translateY(-4px);
     background-color: var(--card-success);
+    .date-label {
+        transform: rotate(-4deg);      /* ホバー時に少し傾ける */
+    }
 }
 
 .certification {
@@ -174,10 +178,19 @@ section {
     padding-left: 20px;
 }
 
-
+/* 成果物の .work-tags li と同じデザインでカード右下に配置 */
 .date-label {
-    background: #dee3e9;
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    background: var(--brand-50);
+    border: 1px solid var(--brand-300);
     border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 11px;               /* カード幅120pxに収めるため12pxより少し小さく */
+    color: var(--brand-800);
+    white-space: nowrap;
+    transition: transform 0.3s;
 }
 
 .yazirushi {

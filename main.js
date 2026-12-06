@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const label = document.createElement("div");
             label.classList.add("date-label");
-            label.textContent = `取得年月: ${cert.year}/${cert.month}`;
+            label.textContent = `${cert.year}/${cert.month}`;
 
             card.appendChild(label);
             card.appendChild(title);
