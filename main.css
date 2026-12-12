@@ -152,25 +152,83 @@ section {
 }
 
 .card {
-    position: relative;            /* .date-label を右下に配置する基準 */
     width: 120px;
     height: 160px;
-    background: var(--card);
+    font-size: 12px;
+    perspective: 600px;            /* 裏返すときの奥行き */
+    cursor: pointer;
     transition-duration: 0.4s;
     transition-timing-function: ease-out;
-    font-size: 12px;
-    border-radius: 12px;
-    border: solid 1px var(--card-border);
 }
-
 .card:hover {
     transform: translateY(-4px);
-    background-color: var(--card-success);
+    .card-face {
+        background-color: var(--card-success);
+    }
     .date-label {
         transform: rotate(-4deg);      /* ホバー時に少し傾ける */
     }
 }
 
+/* 表裏を重ねて回転させる */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+.card.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+.card-face {
+    position: absolute;            /* .date-label を右下に配置する基準も兼ねる */
+    inset: 0;
+    box-sizing: border-box;
+    background: var(--card);
+    border: solid 1px var(--card-border);
+    border-radius: 12px;
+    backface-visibility: hidden;
+    transition: background-color 0.4s ease-out;
+}
+.card-front {
+    padding: 8px 8px 30px;         /* 下は右下の日付タグと重ならない分を空ける */
+}
+.card-front h3 {
+    margin: 0;                     /* h3 の既定の上下余白を消して padding で管理 */
+    overflow-wrap: anywhere;       /* 長い英単語も枠内で折り返す */
+}
+.card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+.card-desc {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-y: auto;              /* 説明が長い場合はスクロール */
+    flex: 1;
+}
+.card-link {
+    margin-top: 6px;
+    align-self: flex-end;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--brand-700);
+    text-decoration: none;
+}
+.card-link:hover {
+    text-decoration: underline;
+}
+
+/* カードが裏返せることを控えめに伝える注記 */
+.flip-hint {
+    margin: 0 0 8px 20px;          /* .certification の padding-left と揃える */
+    font-size: 11px;
+    color: var(--neutral-300);
+}
 .certification {
     display: flex;
     flex-wrap: wrap;
