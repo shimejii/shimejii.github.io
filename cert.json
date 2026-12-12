@@ -4,37 +4,49 @@
       "vendor": "IPA",
       "name": "応用情報技術者試験",
       "year": 2023,
-      "month": 7
+      "month": 7,
+      "description": "IPAが実施する国家試験。技術から管理・経営まで、ITエンジニアに求められる幅広い応用的知識・技能を問う。",
+      "url": "https://www.ipa.go.jp/shiken/kubun/ap.html"
     },
     {
       "vendor": "AWS",
       "name": "AWS Certified Cloud Practitioner",
       "year": 2025,
-      "month": 8
+      "month": 8,
+      "description": "AWSクラウドの基礎知識を証明する入門資格。クラウドの概念、主要サービス、セキュリティ、料金体系などを扱う。",
+      "url": "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/"
     },
     {
       "vendor": "AWS",
       "name": "AWS Certified Solutions Architect Associate",
       "year": 2025,
-      "month": 10
+      "month": 10,
+      "description": "AWS上で安全かつ高可用性で、コスト効率のよいシステムを設計する能力を証明するアソシエイトレベルの資格。",
+      "url": "https://aws.amazon.com/jp/certification/certified-solutions-architect-associate/"
     },
     {
       "vendor": "ServiceNow",
       "name": "ServiceNow Certified System Administrator",
       "year": 2025,
-      "month": 8
+      "month": 8,
+      "description": "ServiceNowの設定・導入・保守を行う知識とスキルを証明する資格。画面操作、アプリ設定、データ管理、自動化などを扱う。",
+      "url": "https://learning.servicenow.com/lxp/en/credentials/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554"
     },
     {
       "vendor": "ITIL",
       "name": "ITIL Foundation v4",
       "year": 2025,
-      "month": 12
+      "month": 12,
+      "description": "ITサービスマネジメントのフレームワークITIL 4の基礎を理解していることを証明する資格。PeopleCertが認定。",
+      "url": "https://www.peoplecert.org/jp/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
     },
     {
       "vendor": "LPI",
       "name": "LPIC Level 1",
       "year": 2026,
-      "month": 12
+      "month": 12,
+      "description": "LPIのLinux認定の第1段階。コマンドラインでの保守作業、Linuxのインストールと設定、基本的なネットワーク設定の能力を証明する。",
+      "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"
     }
   ]
 }
