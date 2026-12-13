@@ -79,10 +79,35 @@
     --card: var(--brand-100);
     --card-border: var(--brand-500);
     --card-success: var(--success-100);
+    /* カード背景のグラデーション。左上 → 右下 */
+    --card-grad-from: var(--brand-200);
+    --card-grad-to: var(--warning-50);
+    --card-grad-success-from: var(--success-50);
+    --card-grad-success-to: var(--success-400);
+    /* カードの影。ぼかさずに右下へずらした「枠線付きのもう1枚」を重ねて厚みを出す。
+       1つ目が中の塗り、2つ目が1px大きくして枠線に見せる部分 */
+    --card-shadow:
+       4px 4px 0 0 var(--brand-100),
+       4px 4px 0 1px var(--card-border);
+    /* ホバー時はカードが浮く分、ずれを大きくして厚みを増やす */
+    --card-shadow-hover:
+       7px 7px 0 0 var(--brand-100),
+       7px 7px 0 1px var(--card-border);
     --radio-btn: var(--brand-300);
     --radio-btn-success: var(--success-300);
     --radio-btn-character: var(--neutral-500);
     font-family: "やさしさゴシック", sans-serif;
+}
+/* グラデーションの色を transition で滑らかに変えるため、色の型として登録する */
+@property --grad-from {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #000000;
+}
+@property --grad-to {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #000000;
 }
 
 
@@ -163,7 +188,9 @@ section {
 .card:hover {
     transform: translateY(-4px);
     .card-face {
-        background-color: var(--card-success);
+        --grad-from: var(--card-grad-success-from);
+        --grad-to: var(--card-grad-success-to);
+        box-shadow: var(--card-shadow-hover);
     }
     .date-label {
         transform: rotate(-4deg);      /* ホバー時に少し傾ける */
@@ -185,11 +212,16 @@ section {
     position: absolute;            /* .date-label を右下に配置する基準も兼ねる */
     inset: 0;
     box-sizing: border-box;
-    background: var(--card);
+    --grad-from: var(--card-grad-from);
+    --grad-to: var(--card-grad-to);
+    background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
     border: solid 1px var(--card-border);
     border-radius: 12px;
     backface-visibility: hidden;
-    transition: background-color 0.4s ease-out;
+    box-shadow: var(--card-shadow);
+    transition: --grad-from 0.4s ease-out,
+                --grad-to 0.4s ease-out, 
+                box-shadow 0.4s ease-out;
 }
 .card-front {
     padding: 8px 8px 30px;         /* 下は右下の日付タグと重ならない分を空ける */
@@ -295,17 +327,21 @@ section {
 .work-card {
     flex: 1 1 100%;
     max-width: 640px;
-    background: var(--card);
+    --grad-from: var(--card-grad-from);
+    --grad-to: var(--card-grad-to);
+    background: linear-gradient(135deg, var(--grad-from), var(--grad-to));
     border: 1px solid var(--card-border);
     border-radius: 12px;
     padding: 20px;
-    transition-duration: 0.4s;
-    transition-timing-function: ease-out;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.4s ease-out, --grad-from 0.4s ease-out, --grad-to 0.4s ease-out, box-shadow 0.4s ease-out;
 }
 
 .work-card:hover {
     transform: translateY(-4px);
-    background-color: var(--card-success);
+    --grad-from: var(--card-grad-success-from);
+    --grad-to: var(--card-grad-success-to);
+    box-shadow: var(--card-shadow-hover);
 }
 
 .work-header {
